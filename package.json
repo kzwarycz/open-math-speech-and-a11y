@@ -1,0 +1,17 @@
+{
+  "name": "open-math-speech-and-a11y",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Open, deterministic mathematics speech (Polish) and eyes-free graph sonification. M0 exploratory prototype.",
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.13",
+    "typescript": "5.9.3"
+  }
+}

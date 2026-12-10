@@ -1,0 +1,17 @@
+{
+  "name": "@open-math-speech/accessibility-plus",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Deterministic LaTeX (KaTeX subset) to spoken Polish for mathematics. Zero runtime dependencies, no network, no UI.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p ."
+  }
+}
