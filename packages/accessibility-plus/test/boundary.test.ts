@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 LogicLoom Kamil Zwarycz
+// SPDX-License-Identifier: Apache-2.0
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
@@ -55,7 +57,7 @@ describe('package boundary', () => {
   it('uses no network, timer, random or UI APIs', () => {
     for (const f of files) {
       expect(readFileSync(join(SRC, f), 'utf8')).not.toMatch(
-        /\b(fetch|XMLHttpRequest|AudioContext|navigator|Math\.random|Date\.now|setTimeout|react)\b/,
+        /\b(fetch|XMLHttpRequest|AudioContext|navigator|Math\.random|Date\.now|setTimeout|setInterval|react)\b/,
       );
     }
   });

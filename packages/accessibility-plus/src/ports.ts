@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 LogicLoom Kamil Zwarycz
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Port through which a host hands speech synthesis to this package.
  *

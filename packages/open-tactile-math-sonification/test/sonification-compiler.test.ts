@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 LogicLoom Kamil Zwarycz
+// SPDX-License-Identifier: Apache-2.0
 import { describe, expect, it } from 'bun:test';
 
 import { add, analyzeGraph, c, div, poly, sin, sub, x } from '../src/graph-analyzer';
