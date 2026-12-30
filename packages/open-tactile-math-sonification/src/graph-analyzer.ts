@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 LogicLoom Kamil Zwarycz
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Critical point & topology analyzer — TRL 2/3 exploratory specification.
  *

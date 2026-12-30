@@ -8,6 +8,12 @@ specification for eyes-free function-graph sonification.
 
 License: [Apache-2.0](./LICENSE).
 
+## Open Internet Stack
+
+- **Open standards:** Apache-2.0 licensed; LaTeX/KaTeX subset input; planned upstream Polish (`pl`) locale work for Speech Rule Engine and conformance work aligned with MathCAT's existing DAISY/FIRR rules.
+- **Zero vendor lock-in:** pure TypeScript with zero runtime dependencies; the verbalizer exposes a small `SpeechPort` interface so any host on-device TTS engine can be used, with no network or account requirement.
+- **Offline reproducibility:** deterministic pure functions; no network, timers, clock reads or randomness in `src/` (enforced by boundary tests); the same input produces the same output on-device.
+
 ## Packages
 
 | Package | What it does |
@@ -21,14 +27,16 @@ Verified on 2026-12-10 with Bun 1.3.13 and TypeScript 5.9.3:
 
 | | accessibility-plus | open-tactile-math-sonification | Total |
 | --- | ---: | ---: | ---: |
-| Source lines (`src/`) | 586 | 727 | 1,313 |
-| Test lines (`test/`) | 264 | 411 | 675 |
-| Tests (`bun test`) | 36 (30 verbalizer + 6 boundary) | 47 (24 analyzer + 20 compiler + 3 boundary) | 83 |
+| Source lines (`src/`) | 592 | 733 | 1,325 |
+| Test lines (`test/`) | 268 | 429 | 697 |
+| Tests (`bun test`) | 36 (30 verbalizer + 6 boundary) | 48 (24 analyzer + 20 compiler + 4 boundary) | 84 |
 | Runtime dependencies | 0 | 0 | 0 |
 
 - `tsc --noEmit` passes under `strict` and `noUncheckedIndexedAccess`.
+- All `.ts` files carry Apache-2.0 SPDX headers.
 - Boundary tests enforce that `src/` imports only its own files (no
-  external modules, no `node:*`) and uses no network, timer or random APIs.
+  external modules, no `node:*`) and uses no network, timer (including
+  `setTimeout` / `setInterval`) or random APIs.
 - Dev dependencies only: `typescript`, `@types/bun`.
 
 ### Observed verbalizer output
@@ -74,18 +82,24 @@ Sonification:
 
 ## Planned milestones (funded work)
 
-Not implemented. Listed so the boundary between today and planned work is
-explicit.
+Not implemented. M1-M5 are planned and unstarted; see
+[MILESTONES.md](./MILESTONES.md) for deliverables and acceptance commands.
 
-1. Language-neutral intermediate representation between the LaTeX parser
-   and per-language verbalizers.
-2. Full Polish morphological rules and a golden CKE conformance corpus.
-3. Upstream Polish (`pl`) locale for Speech Rule Engine / MathJax 4.2,
-   reviving the CrowdIn translation and grammar rules.
-4. Conformance test contributions to MathCAT's existing `pl` rules
-   (DAISY / FIRR).
-5. English and German verbalizers on the shared IR.
-6. Android and iOS haptic and audio adapters for the sonification output.
+1. **M1 — Language-neutral intermediate representation** between the LaTeX
+   parser and per-language verbalizers.
+2. **M2 — Polish morphology and CKE corpus:** full Polish morphological rules
+   and a golden CKE conformance corpus.
+3. **M3 — Upstream Speech Rule Engine `pl` locale.** Verified status at the
+   2026-12-22 audit: Speech Rule Engine has no `pl` locale on `master` (nor on
+   the `l10n_crowdin` / `l10n_scand` branches checked; `l10n_crowdin` was last
+   committed 2021-11-10). MathCAT already has active Polish (`pl`) rules
+   maintained via DAISY/FIRR (Polish speech PR #1272 and braille PR #764
+   closed 2026-12-16), so open-math does not claim to duplicate them. It
+   targets a mobile/offline verbalizer, upstream Speech Rule Engine `pl`
+   work, and a CKE test corpus.
+4. **M4 — English and German verbalizers** on the shared IR.
+5. **M5 — Android and iOS haptic and audio adapters** for the sonification
+   output.
 
 ## Development
 
